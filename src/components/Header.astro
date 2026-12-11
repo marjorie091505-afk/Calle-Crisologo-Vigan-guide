@@ -26,6 +26,35 @@ const isCurrent = (href: string) =>
 					{link.label}
 				</a>
 			))}
+			<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+				<span aria-hidden="true">☾</span> Dark
+			</button>
 		</nav>
 	</div>
 </header>
+
+<script>
+	const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+	if (themeToggle) {
+		const updateThemeToggle = (isDark: boolean) => {
+			themeToggle.setAttribute('aria-pressed', String(isDark));
+			themeToggle.setAttribute(
+				'aria-label',
+				isDark ? 'Switch to light mode' : 'Switch to dark mode',
+			);
+			themeToggle.innerHTML = isDark
+				? '<span aria-hidden="true">☀</span> Light'
+				: '<span aria-hidden="true">☾</span> Dark';
+		};
+
+		updateThemeToggle(document.documentElement.classList.contains('dark'));
+
+		themeToggle.addEventListener('click', () => {
+			const isDark = !document.documentElement.classList.contains('dark');
+			document.documentElement.classList.toggle('dark', isDark);
+			localStorage.setItem('vigan-theme', isDark ? 'dark' : 'light');
+			updateThemeToggle(isDark);
+		});
+	}
+</script>

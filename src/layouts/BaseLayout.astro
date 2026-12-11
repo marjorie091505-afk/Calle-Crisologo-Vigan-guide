@@ -21,6 +21,10 @@ const currentPath = Astro.url.pathname;
 		<meta name="generator" content={Astro.generator} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<title>{title} | Vigan Field Guide</title>
+		<script is:inline>
+			const savedTheme = localStorage.getItem('vigan-theme');
+			document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+		</script>
 	</head>
 	<body>
 		<a class="skip-link" href="#main-content">Skip to content</a>

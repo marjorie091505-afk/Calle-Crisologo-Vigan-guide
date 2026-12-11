@@ -232,6 +232,30 @@
 	background: var(--surface);
 }
 
+.attributed-photo {
+	margin: -1.25rem -1.25rem 1rem;
+}
+
+.attributed-photo img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+.attributed-photo figcaption {
+	padding: 0.55rem 1.25rem 0;
+	color: var(--muted);
+	font-size: 0.7rem;
+	line-height: 1.5;
+}
+
+.attributed-photo a {
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
 .content-card h3 {
 	margin: 0.5rem 0;
 	font-family: Georgia, "Times New Roman", serif;

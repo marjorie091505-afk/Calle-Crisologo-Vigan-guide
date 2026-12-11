@@ -1,0 +1,23 @@
+---
+interface Props {
+	src: string;
+	alt: string;
+	width: number;
+	height: number;
+	credit: string;
+	source: string;
+	license: string;
+	licenseUrl: string;
+}
+
+const { src, alt, width, height, credit, source, license, licenseUrl } = Astro.props;
+---
+
+<figure class="attributed-photo">
+	<img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+	<figcaption>
+		<a href={source}>Photo: {credit} / Wikimedia Commons</a>
+		<span> · </span>
+		<a href={licenseUrl}>{license}</a>
+	</figcaption>
+</figure>

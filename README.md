@@ -11,6 +11,8 @@ Multi-page cultural heritage and tourism guide to Vigan City, Ilocos Sur. Built 
 
 Landmark and festival content is stored in `src/data/`. Shared page, section, and card components are in `src/components/`. The dark-mode preference is saved in browser `localStorage`.
 
+Landmark photos and the Binatbatan festival photo are stored in `public/images/`; the Raniag Twilight Festival photo loads from Wikimedia Commons. Creator and license links appear below each photo.
+
 The contact form is currently a non-submitting preview; connect an inbox or form service before launch.
 
 ## Run locally

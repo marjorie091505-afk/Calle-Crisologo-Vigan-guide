@@ -1,15 +1,48 @@
 ---
+import AttributionPhoto from './AttributionPhoto.astro';
+
 interface Props {
 	id: string;
 	name: string;
 	category: string;
 	description: string;
+	photo: string;
+	photoAlt: string;
+	photoWidth: number;
+	photoHeight: number;
+	photoCredit: string;
+	photoSource: string;
+	license: string;
+	licenseUrl: string;
 }
 
-const { id, name, category, description } = Astro.props;
+const {
+	id,
+	name,
+	category,
+	description,
+	photo,
+	photoAlt,
+	photoWidth,
+	photoHeight,
+	photoCredit,
+	photoSource,
+	license,
+	licenseUrl,
+} = Astro.props;
 ---
 
 <article class="content-card" id={id}>
+	<AttributionPhoto
+		src={photo}
+		alt={photoAlt}
+		width={photoWidth}
+		height={photoHeight}
+		credit={photoCredit}
+		source={photoSource}
+		license={license}
+		licenseUrl={licenseUrl}
+	/>
 	<span class="card-eyebrow">{category}</span>
 	<h3>{name}</h3>
 	<p>{description}</p>

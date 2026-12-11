@@ -1,26 +1,28 @@
 export const festivals = [
 	{
-		name: 'Viva Vigan Binatbatan Festival of the Arts',
-		focus: 'Arts, heritage, and local craft',
-		description:
-			'A city celebration of Vigan’s heritage, with cultural presentations and activities inspired by local arts and the Abel Iloko weaving tradition.',
+		name: 'Viva Vigan Binatbatan',
+		focus: 'Vigan festival',
+		description: 'A festival celebration in Vigan.',
+		photo: '/images/festivals/viva-vigan-binatbatan.jpg',
+		photoAlt: 'Dancers performing in the street during the Binatbatan Festival',
+		photoWidth: 700,
+		photoHeight: 467,
+		photoCredit: 'Markanicas',
+		photoSource: 'https://commons.wikimedia.org/wiki/File:Dancers_in_the_street_of_Vigan_during_Binatbatan_Festival_of_the_Arts_2014-04-16_04-41.jpg',
+		license: 'CC BY-SA 3.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
 	},
 	{
 		name: 'Raniag Twilight Festival',
-		focus: 'Lights and community celebrations',
-		description:
-			'An evening festival known for illuminated displays and community events around the heritage city.',
-	},
-	{
-		name: 'Vigan City Fiesta',
-		focus: 'Faith and community',
-		description:
-			'A community celebration honoring Saint Paul, the city’s patron, with religious and civic activities.',
-	},
-	{
-		name: 'Longganisa Festival',
-		focus: 'Food and local identity',
-		description:
-			'A celebration of Vigan’s garlicky longganisa and the food traditions that are part of the city’s identity.',
+		focus: 'Twilight festival',
+		description: 'A twilight festival celebration in Vigan.',
+		photo: 'https://upload.wikimedia.org/wikipedia/commons/4/43/Raniag_Twilight_Festival.jpg',
+		photoAlt: 'A display at the Raniag Twilight Festival in Vigan',
+		photoWidth: 752,
+		photoHeight: 968,
+		photoCredit: 'KBPViganCity',
+		photoSource: 'https://commons.wikimedia.org/wiki/File:Raniag_Twilight_Festival.jpg',
+		license: 'CC BY-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
 	},
 ];

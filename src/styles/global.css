@@ -67,8 +67,24 @@
 }
 
 .site-header {
+	position: sticky;
+	z-index: 20;
+	top: 0;
 	border-bottom: 1px solid var(--line);
 	background: var(--surface);
+}
+
+.scroll-progress {
+	position: fixed;
+	z-index: 30;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 3px;
+	background: var(--accent);
+	transform: scaleX(0);
+	transform-origin: left center;
+	pointer-events: none;
 }
 
 .site-header-inner {
@@ -126,6 +142,41 @@
 	border-top: 1px solid var(--line);
 	color: var(--muted);
 	font-size: 0.85rem;
+}
+
+.scroll-to-top {
+	position: fixed;
+	right: 1.25rem;
+	bottom: 1.25rem;
+	z-index: 19;
+	display: inline-flex;
+	height: 3rem;
+	align-items: center;
+	gap: 0.45rem;
+	padding-inline: 1rem;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: var(--surface);
+	color: var(--text);
+	box-shadow: 0 2px 12px rgb(0 0 0 / 15%);
+	font-size: 0.85rem;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.scroll-to-top[hidden] {
+	display: none;
+}
+
+.scroll-to-top:hover {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+.scroll-to-top span:first-child {
+	color: var(--accent);
+	font-size: 1.2rem;
+	line-height: 1;
 }
 
 .eyebrow {

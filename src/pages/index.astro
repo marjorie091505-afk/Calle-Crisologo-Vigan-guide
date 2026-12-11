@@ -22,7 +22,7 @@ const featuredFestivals = festivals.slice(0, 2);
 			fetchpriority="high"
 		/>
 		<div class="hero-shade"></div>
-		<div class="page-shell hero-content">
+		<div class="page-shell hero-content" data-home-intro>
 			<span class="eyebrow">Ilocos Sur · Philippines</span>
 			<h1>Discover Vigan</h1>
 			<p>A living heritage city where old streets, local craft, and Ilocano stories meet.</p>
@@ -38,7 +38,7 @@ const featuredFestivals = festivals.slice(0, 2);
 		<div class="card-grid">
 			{featuredLandmarks.map((landmark) => <LandmarkCard {...landmark} />)}
 		</div>
-		<a class="text-link" href="/landmarks/">Browse all landmarks <span aria-hidden="true">→</span></a>
+		<a class="text-link reveal" href="/landmarks/">Browse all landmarks <span aria-hidden="true">→</span></a>
 	</Section>
 
 	<Section
@@ -49,6 +49,6 @@ const featuredFestivals = festivals.slice(0, 2);
 		<div class="card-grid">
 			{featuredFestivals.map((festival) => <FestivalCard {...festival} />)}
 		</div>
-		<a class="text-link" href="/festivals/">See all celebrations <span aria-hidden="true">→</span></a>
+		<a class="text-link reveal" href="/festivals/">See all celebrations <span aria-hidden="true">→</span></a>
 	</Section>
 </BaseLayout>

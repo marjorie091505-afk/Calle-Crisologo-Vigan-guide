@@ -1,0 +1,16 @@
+---
+interface Props {
+	id: string;
+	name: string;
+	category: string;
+	description: string;
+}
+
+const { id, name, category, description } = Astro.props;
+---
+
+<article class="content-card" id={id}>
+	<span class="card-eyebrow">{category}</span>
+	<h3>{name}</h3>
+	<p>{description}</p>
+</article>

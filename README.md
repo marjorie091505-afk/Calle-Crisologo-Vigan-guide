@@ -15,6 +15,8 @@ Landmark photos and the Binatbatan festival photo are stored in `public/images/`
 
 The contact form opens an email draft addressed to `c20245680.gonzaga@csav.edu.ph`. Visitors need an email app configured and must review and send the draft themselves.
 
+GSAP powers the homepage intro, inner-page heading and scroll-triggered content reveals, and the scroll-progress bar. Entrance and reveal animations respect the `prefers-reduced-motion` setting.
+
 ## Run locally
 
 From the workspace root, use:

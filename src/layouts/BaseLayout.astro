@@ -37,24 +37,9 @@ const currentPath = Astro.url.pathname;
 			<span>Back to top</span>
 		</button>
 		<script>
-			const scrollProgress = document.querySelector<HTMLElement>('[data-scroll-progress]');
-
-			if (scrollProgress) {
-				const updateScrollProgress = () => {
-					const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-					const progress =
-						scrollableHeight > 0
-							? Math.min(window.scrollY / scrollableHeight, 1)
-							: 0;
-					scrollProgress.style.transform = `scaleX(${progress})`;
-				};
-
-				window.addEventListener('scroll', updateScrollProgress, { passive: true });
-				window.addEventListener('resize', updateScrollProgress);
-				window.addEventListener('load', updateScrollProgress);
-				updateScrollProgress();
-			}
-
+			import '../scripts/animations.js';
+		</script>
+		<script>
 			const scrollToTopButton = document.querySelector<HTMLButtonElement>('[data-scroll-top]');
 
 			if (scrollToTopButton) {

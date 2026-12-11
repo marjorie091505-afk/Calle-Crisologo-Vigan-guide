@@ -18,7 +18,7 @@ The contact form sends inquiries through a server-side Resend API endpoint.
 ### Configure email delivery
 
 1. Create a Resend API key. For production delivery, verify a sender domain in Resend.
-2. Copy `.env.example` to `.env` in the project root and set `RESEND_API_KEY` and `CONTACT_TO_EMAIL`. For a custom sender, set `CONTACT_FROM_EMAIL` to an address at your verified domain. The default Resend test sender is restricted to test recipients.
+2. Copy `.env.example` to `.env` in the project root (not inside `src/`) and set `RESEND_API_KEY` and `CONTACT_TO_EMAIL`. For a custom sender, set `CONTACT_FROM_EMAIL` to an address at your verified domain. The default Resend test sender is restricted to test recipients.
 3. Add the same variables under **Vercel Project Settings → Environment Variables** and redeploy to enable email on the live site.
 
 Never commit `.env` or share the API key. The server endpoint returns an error until `RESEND_API_KEY` and `CONTACT_TO_EMAIL` are configured. Use a verified sender for production.

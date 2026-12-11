@@ -1,43 +1,40 @@
-# Astro Starter Kit: Minimal
+# Vigan Field Guide
 
-```sh
-npm create astro@latest -- --template minimal
+Phase 1 scaffold for a multi-page cultural heritage and tourism guide to Vigan City, Ilocos Sur. Built with Astro and Tailwind CSS v4, with the Vercel adapter configured.
+
+## Routes
+
+- `/` — destination hero, overview, and featured highlights
+- `/landmarks/` — required heritage-site names
+- `/festivals/` — required festival names
+- `/visit/` — visitor-guide page shell
+
+Reusable site chrome is in `src/layouts/` and `src/components/`. Theme colors and the dark theme tokens are in `src/styles/global.css`.
+
+## Run locally
+
+From the workspace root, use:
+
+```powershell
+npm run check
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Or enter the app folder first:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```powershell
+Set-Location .\vigan-guide
+npm install
+npm run check
+npm run dev
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Use `npm run build` to verify the Vercel production build.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Node.js 22.23.4 or newer is required.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Deployment
 
-## 🧞 Commands
+The Astro Vercel adapter is configured in `astro.config.mjs`. Connect the project to a Vercel account and deploy from the `vigan-guide` project directory when ready.
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The catalog data, full visitor information, persistent dark-mode toggle, and GSAP motion are intentionally left for later phases.

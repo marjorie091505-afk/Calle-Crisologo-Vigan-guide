@@ -1,0 +1,31 @@
+---
+interface Props {
+	currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const links = [
+	{ label: 'Home', href: '/' },
+	{ label: 'Landmarks', href: '/landmarks/' },
+	{ label: 'Festivals', href: '/festivals/' },
+	{ label: 'Visitor guide', href: '/visit/' },
+];
+
+const isCurrent = (href: string) =>
+	href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+---
+
+<header class="site-header">
+	<div class="page-shell site-header-inner">
+		<a class="brand" href="/" aria-label="Vigan Field Guide home">
+			Vigan <span>Field Guide</span>
+		</a>
+		<nav class="site-nav" aria-label="Main navigation">
+			{links.map((link) => (
+				<a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+					{link.label}
+				</a>
+			))}
+		</nav>
+	</div>
+</header>

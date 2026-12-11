@@ -1,16 +1,49 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Discover Vigan"
+	description="A first look at the heritage and traditions of Vigan City, Ilocos Sur."
+>
+	<section class="hero">
+		<img
+			class="hero-image"
+			src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Calle_Crisologo%2C_Vigan_City_-_Vigan2202.jpg/1280px-Calle_Crisologo%2C_Vigan_City_-_Vigan2202.jpg"
+			alt="Bougainvillea above the heritage houses along Calle Crisologo"
+			fetchpriority="high"
+		/>
+		<div class="hero-shade"></div>
+		<div class="page-shell hero-content">
+			<span class="eyebrow">Ilocos Sur · Philippines</span>
+			<h1>Discover Vigan</h1>
+			<p>A living heritage city where old streets, local craft, and Ilocano stories meet.</p>
+			<a class="button-primary" href="/landmarks/">Explore the landmarks <span aria-hidden="true">→</span></a>
+		</div>
+	</section>
+
+	<section class="page-shell content-section">
+		<span class="eyebrow">Start here</span>
+		<h2>Places and traditions to look forward to</h2>
+		<p>
+			Use this guide to start planning a thoughtful visit. More detailed stories and visitor
+			information will be added in the next phase.
+		</p>
+		<div class="highlight-grid">
+			<article class="highlight-card"><h3>Calle Crisologo</h3><p>Walk the heritage street at the heart of old Vigan.</p></article>
+			<article class="highlight-card"><h3>Bantay Bell Tower</h3><p>See the historic bell tower in nearby Bantay.</p></article>
+			<article class="highlight-card"><h3>Syquia Mansion</h3><p>Discover an ancestral home and its history.</p></article>
+			<article class="highlight-card"><h3>Pagburnayan Jar Factory</h3><p>Learn about Vigan’s burnay pottery tradition.</p></article>
+		</div>
+	</section>
+
+	<section class="page-shell content-section">
+		<span class="eyebrow">Cultural calendar</span>
+		<h2>Two celebrations to know</h2>
+		<ul class="simple-list">
+			<li>Viva Vigan Binatbatan</li>
+			<li>Raniag Twilight Festival</li>
+		</ul>
+		<a class="button-primary" href="/festivals/">See the festivals <span aria-hidden="true">→</span></a>
+	</section>
+</BaseLayout>

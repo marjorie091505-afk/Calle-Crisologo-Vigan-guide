@@ -376,6 +376,15 @@
 	font-weight: 700;
 }
 
+.contact-honeypot {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
 .contact-form input,
 .contact-form textarea {
 	width: 100%;
@@ -385,6 +394,11 @@
 	background: var(--surface);
 	color: var(--text);
 	font: inherit;
+}
+
+.contact-form button:disabled {
+	opacity: 0.65;
+	cursor: wait;
 }
 
 .form-note a {

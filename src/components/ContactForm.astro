@@ -1,63 +1,84 @@
 <div class="contact-form-wrap reveal">
-	<p id="contact-form-note" class="form-note">
-		Submitting opens a draft in your email app; review it and send it there. If no draft opens,
-		email
-		<a href="mailto:c20245680.gonzaga@csav.edu.ph">c20245680.gonzaga@csav.edu.ph</a>.
-	</p>
-	<form
-		id="contact-form"
-		class="contact-form"
-		aria-describedby="contact-form-note contact-form-status"
-	>
-		<label>
-			Your name
-			<input type="text" name="name" autocomplete="name" required />
-		</label>
-		<label>
-			Email address
-			<input type="email" name="email" autocomplete="email" required />
-		</label>
-		<label>
-			What would you like to ask?
-			<textarea name="message" rows="5" required></textarea>
-		</label>
-		<button class="button-primary" type="submit">Send inquiry</button>
-	</form>
-	<p id="contact-form-status" class="form-status" role="status" aria-live="polite"></p>
+  <p id="contact-form-note" class="form-note">
+    Your message will be sent to the site contact inbox. Please do not include passwords or other
+    private information.
+  </p>
+  <form
+    id="contact-form"
+    class="contact-form"
+    aria-describedby="contact-form-note contact-form-status"
+  >
+    <label for="contact-name">
+      Your name
+      <input id="contact-name" type="text" name="name" autocomplete="name" maxlength="100" required />
+    </label>
+    <label for="contact-email">
+      Email address
+      <input id="contact-email" type="email" name="email" autocomplete="email" maxlength="254" required />
+    </label>
+    <label for="contact-message">
+      What would you like to ask?
+      <textarea id="contact-message" name="message" rows="5" maxlength="5000" required></textarea>
+    </label>
+    <div class="contact-honeypot" aria-hidden="true">
+      <label for="contact-website">Leave this field empty</label>
+      <input id="contact-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+    <button class="button-primary" type="submit">Send inquiry</button>
+  </form>
+  <p id="contact-form-status" class="form-status" role="status" aria-live="polite"></p>
 </div>
 
 <script>
-	const form = document.querySelector<HTMLFormElement>('#contact-form');
-	const status = document.querySelector<HTMLElement>('#contact-form-status');
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const status = document.querySelector<HTMLElement>('#contact-form-status');
 
-	form?.addEventListener('submit', (event) => {
-		event.preventDefault();
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
 
-		const formData = new FormData(form);
-		const name = formData.get('name');
-		const email = formData.get('email');
-		const message = formData.get('message');
+    const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (!status || !submitButton) return;
 
-		if (
-			typeof name !== 'string' ||
-			typeof email !== 'string' ||
-			typeof message !== 'string' ||
-			!name.trim() ||
-			!email.trim() ||
-			!message.trim()
-		) {
-			if (status) status.textContent = 'Please complete all fields before sending.';
-			return;
-		}
+    const formData = new FormData(form);
+    submitButton.disabled = true;
+    status.textContent = 'Sending your message...';
 
-		const subject = `Vigan Field Guide inquiry from ${name.trim()}`;
-		const body = `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`;
-		const mailto = `mailto:c20245680.gonzaga@csav.edu.ph?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    try {
+      const response = await fetch('/api/send.json', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.get('name'),
+          email: formData.get('email'),
+          message: formData.get('message'),
+          website: formData.get('website'),
+        }),
+      });
 
-		window.location.assign(mailto);
-		if (status) {
-			status.textContent =
-				'Your email app should open with your inquiry. Review and send it there.';
-		}
-	});
+      const result: unknown = await response.json().catch(() => null);
+      const responseMessage =
+        typeof result === 'object' &&
+        result !== null &&
+        'message' in result &&
+        typeof result.message === 'string'
+          ? result.message
+          : undefined;
+
+      if (!response.ok) {
+        throw new Error(responseMessage ?? 'We could not send your message. Please try again.');
+      }
+
+      status.textContent = responseMessage ?? 'Your message was sent successfully.';
+      form.reset();
+    } catch (error) {
+      console.error(
+        'Contact form submission failed.',
+        error instanceof Error ? error.message : 'Unknown error',
+      );
+      status.textContent =
+        error instanceof Error ? error.message : 'We could not send your message. Please try again.';
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
 </script>

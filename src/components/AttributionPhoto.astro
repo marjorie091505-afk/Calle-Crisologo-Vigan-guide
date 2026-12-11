@@ -5,9 +5,9 @@ interface Props {
 	width: number;
 	height: number;
 	credit: string;
-	source: string;
-	license: string;
-	licenseUrl: string;
+	source?: string;
+	license?: string;
+	licenseUrl?: string;
 }
 
 const { src, alt, width, height, credit, source, license, licenseUrl } = Astro.props;
@@ -16,8 +16,7 @@ const { src, alt, width, height, credit, source, license, licenseUrl } = Astro.p
 <figure class="attributed-photo">
 	<img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
 	<figcaption>
-		<a href={source}>Photo: {credit} / Wikimedia Commons</a>
-		<span> · </span>
-		<a href={licenseUrl}>{license}</a>
+		{source ? <a href={source}>Photo: {credit} / Wikimedia Commons</a> : <span>Photo: {credit}</span>}
+		{license && licenseUrl && <span> · <a href={licenseUrl}>{license}</a></span>}
 	</figcaption>
 </figure>

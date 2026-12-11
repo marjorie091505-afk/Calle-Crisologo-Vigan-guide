@@ -1,21 +1,63 @@
 <div class="contact-form-wrap">
 	<p id="contact-form-note" class="form-note">
-		This form is a preview and does not send messages yet. An inbox or form service must be
-		connected before launch.
+		Submitting opens a draft in your email app; review it and send it there. If no draft opens,
+		email
+		<a href="mailto:c20245680.gonzaga@csav.edu.ph">c20245680.gonzaga@csav.edu.ph</a>.
 	</p>
-	<form class="contact-form" aria-describedby="contact-form-note">
+	<form
+		id="contact-form"
+		class="contact-form"
+		aria-describedby="contact-form-note contact-form-status"
+	>
 		<label>
 			Your name
-			<input type="text" name="name" autocomplete="name" disabled />
+			<input type="text" name="name" autocomplete="name" required />
 		</label>
 		<label>
 			Email address
-			<input type="email" name="email" autocomplete="email" disabled />
+			<input type="email" name="email" autocomplete="email" required />
 		</label>
 		<label>
 			What would you like to ask?
-			<textarea name="message" rows="5" disabled></textarea>
+			<textarea name="message" rows="5" required></textarea>
 		</label>
-		<button class="button-primary" type="submit" disabled>Contact form coming soon</button>
+		<button class="button-primary" type="submit">Send inquiry</button>
 	</form>
+	<p id="contact-form-status" class="form-status" role="status" aria-live="polite"></p>
 </div>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('#contact-form');
+	const status = document.querySelector<HTMLElement>('#contact-form-status');
+
+	form?.addEventListener('submit', (event) => {
+		event.preventDefault();
+
+		const formData = new FormData(form);
+		const name = formData.get('name');
+		const email = formData.get('email');
+		const message = formData.get('message');
+
+		if (
+			typeof name !== 'string' ||
+			typeof email !== 'string' ||
+			typeof message !== 'string' ||
+			!name.trim() ||
+			!email.trim() ||
+			!message.trim()
+		) {
+			if (status) status.textContent = 'Please complete all fields before sending.';
+			return;
+		}
+
+		const subject = `Vigan Field Guide inquiry from ${name.trim()}`;
+		const body = `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`;
+		const mailto = `mailto:c20245680.gonzaga@csav.edu.ph?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+		window.location.assign(mailto);
+		if (status) {
+			status.textContent =
+				'Your email app should open with your inquiry. Review and send it there.';
+		}
+	});
+</script>

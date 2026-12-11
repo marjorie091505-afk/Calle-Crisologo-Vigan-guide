@@ -1,18 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { festivals } from '../data/festivals';
 ---
 
 <BaseLayout
 	title="Festivals & cultural calendar"
 	description="A first look at the annual festivals of Vigan City."
 >
-	<section class="page-shell page-heading">
-		<span class="eyebrow">Traditions in motion</span>
-		<h1>Festivals &amp; cultural calendar</h1>
-		<p>These Vigan celebrations will be featured in the full cultural calendar.</p>
-		<ul class="simple-list">
-			<li>Viva Vigan Binatbatan</li>
-			<li>Raniag Twilight Festival</li>
-		</ul>
-	</section>
+	<PageHeader
+		eyebrow="Traditions in motion"
+		title="Festivals &amp; cultural calendar"
+		description="Experience Vigan through its arts, food, faith, and community celebrations. Dates and programs may vary from year to year."
+	/>
+	<Section title="Celebrations to know">
+		<div class="card-grid">
+			{festivals.map((festival) => <FestivalCard {...festival} />)}
+		</div>
+	</Section>
 </BaseLayout>

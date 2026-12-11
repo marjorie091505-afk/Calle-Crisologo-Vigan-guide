@@ -1,17 +1,47 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import ContactForm from '../components/ContactForm.astro';
 ---
 
 <BaseLayout
 	title="Visitor guide"
 	description="A starting point for planning a visit to Vigan City."
 >
-	<section class="page-shell page-heading">
-		<span class="eyebrow">Plan your visit</span>
-		<h1>Visitor guide</h1>
-		<p>
-			This page is scaffolded for practical travel information, local visitor tips, and a
-			tourism inquiry form in the next phase.
-		</p>
-	</section>
+	<PageHeader
+		eyebrow="Plan your visit"
+		title="Visitor guide"
+		description="A few thoughtful basics to help you prepare for a visit to Vigan."
+	/>
+	<Section
+		eyebrow="Before you go"
+		title="Make room for a slower visit"
+		description="Vigan’s heritage district is best explored on foot. Wear comfortable shoes, bring water, and be considerate of residents and historic properties."
+	>
+		<div class="visit-grid">
+			<article class="content-card">
+				<span class="card-eyebrow">Getting around</span>
+				<h3>Explore on foot</h3>
+				<p>Many central sights are close together. Ask locally about transport for places farther from the heritage core.</p>
+			</article>
+			<article class="content-card">
+				<span class="card-eyebrow">Be a thoughtful guest</span>
+				<h3>Respect the living heritage</h3>
+				<p>Some historic houses are private homes or active businesses. Follow posted guidance and ask before taking close-up photos of people.</p>
+			</article>
+			<article class="content-card">
+				<span class="card-eyebrow">Plan ahead</span>
+				<h3>Check current details</h3>
+				<p>Opening hours, transport, and festival programs can change. Confirm directly with venues and local tourism offices before traveling.</p>
+			</article>
+		</div>
+	</Section>
+	<Section
+		eyebrow="Get in touch"
+		title="Ask about your visit"
+		description="Use this inquiry form preview as a starting point for planning."
+	>
+		<ContactForm />
+	</Section>
 </BaseLayout>

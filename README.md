@@ -1,15 +1,17 @@
 # Vigan Field Guide
 
-Phase 1 scaffold for a multi-page cultural heritage and tourism guide to Vigan City, Ilocos Sur. Built with Astro and Tailwind CSS v4, with the Vercel adapter configured.
+Multi-page cultural heritage and tourism guide to Vigan City, Ilocos Sur. Built with Astro and Tailwind CSS v4, with the Vercel adapter configured.
 
 ## Routes
 
 - `/` — destination hero, overview, and featured highlights
-- `/landmarks/` — required heritage-site names
-- `/festivals/` — required festival names
-- `/visit/` — visitor-guide page shell
+- `/landmarks/` — landmark directory
+- `/festivals/` — festival and cultural celebration guide
+- `/visit/` — visitor tips and contact form preview
 
-Reusable site chrome is in `src/layouts/` and `src/components/`. Theme colors and the dark theme tokens are in `src/styles/global.css`.
+Landmark and festival content is stored in `src/data/`. Shared page, section, and card components are in `src/components/`. The dark-mode preference is saved in browser `localStorage`.
+
+The contact form is currently a non-submitting preview; connect an inbox or form service before launch.
 
 ## Run locally
 
@@ -37,4 +39,4 @@ Node.js 22.23.4 or newer is required.
 
 The Astro Vercel adapter is configured in `astro.config.mjs`. Connect the project to a Vercel account and deploy from the `vigan-guide` project directory when ready.
 
-The catalog data, full visitor information, persistent dark-mode toggle, and GSAP motion are intentionally left for later phases.
+Festival dates, opening hours, and visitor arrangements can change; confirm current details with local sources before traveling.

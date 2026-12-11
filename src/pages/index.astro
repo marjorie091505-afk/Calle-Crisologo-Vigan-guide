@@ -1,5 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { landmarks } from '../data/landmarks';
+import { festivals } from '../data/festivals';
+
+const featuredLandmarks = landmarks.slice(0, 4);
+const featuredFestivals = festivals.slice(0, 2);
 ---
 
 <BaseLayout
@@ -22,28 +30,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		</div>
 	</section>
 
-	<section class="page-shell content-section">
-		<span class="eyebrow">Start here</span>
-		<h2>Places and traditions to look forward to</h2>
-		<p>
-			Use this guide to start planning a thoughtful visit. More detailed stories and visitor
-			information will be added in the next phase.
-		</p>
-		<div class="highlight-grid">
-			<article class="highlight-card"><h3>Calle Crisologo</h3><p>Walk the heritage street at the heart of old Vigan.</p></article>
-			<article class="highlight-card"><h3>Bantay Bell Tower</h3><p>See the historic bell tower in nearby Bantay.</p></article>
-			<article class="highlight-card"><h3>Syquia Mansion</h3><p>Discover an ancestral home and its history.</p></article>
-			<article class="highlight-card"><h3>Pagburnayan Jar Factory</h3><p>Learn about Vigan’s burnay pottery tradition.</p></article>
+	<Section
+		eyebrow="Start here"
+		title="Places to discover"
+		description="Explore the streets, museums, and living traditions that give Vigan its character."
+	>
+		<div class="card-grid">
+			{featuredLandmarks.map((landmark) => <LandmarkCard {...landmark} />)}
 		</div>
-	</section>
+		<a class="text-link" href="/landmarks/">Browse all landmarks <span aria-hidden="true">→</span></a>
+	</Section>
 
-	<section class="page-shell content-section">
-		<span class="eyebrow">Cultural calendar</span>
-		<h2>Two celebrations to know</h2>
-		<ul class="simple-list">
-			<li>Viva Vigan Binatbatan</li>
-			<li>Raniag Twilight Festival</li>
-		</ul>
-		<a class="button-primary" href="/festivals/">See the festivals <span aria-hidden="true">→</span></a>
-	</section>
+	<Section
+		eyebrow="Cultural calendar"
+		title="Celebrate Vigan"
+		description="Festival schedules can change each year; check local announcements when planning your visit."
+	>
+		<div class="card-grid">
+			{featuredFestivals.map((festival) => <FestivalCard {...festival} />)}
+		</div>
+		<a class="text-link" href="/festivals/">See all celebrations <span aria-hidden="true">→</span></a>
+	</Section>
 </BaseLayout>
